@@ -70,7 +70,7 @@ input,textarea{box-sizing:border-box;width:100%;background:#0f172a;border:1px so
 <script>
 const $=i=>document.getElementById(i),MAIL="cherif.benamara@outlook.com",GH="https://github.com/Mrcherif-01";
 const card=(t,h)=>`<div class="card"><h3>${t}</h3>${h}</div>`,bar=(n,l,v)=>`<div>${n} <span class="mono">· ${l}</span><div class="bar"><i style="width:${v}%"></i></div></div>`;
-const proj=(code,title,sub,k,spec,arch,repo)=>({code,title,sub,k,html:()=>card("Specs",spec)+card("Architecture",`<pre>${arch}</pre>`)+(repo?card("Source",`<a href="${GH}/${repo}">github.com/Mrcherif-01/${repo}</a>`):"")});
+const proj=(code,title,sub,k,spec,arch,repo,demo)=>({code,title,sub,k,html:()=>card("Specs",spec)+card("Architecture",`<pre>${arch}</pre>`)+(repo?card("Source",`<a href="${GH}/${repo}" target="_blank" rel="noopener">github.com/Mrcherif-01/${repo}</a>`):"")+(demo?card("Live demo",`<a href="${demo}" target="_blank" rel="noopener">${demo}</a>`):"")});
 const N={
 core:{code:"NODE-00",title:"Mohamed Cherif Ben Amara",sub:"Business Computing student",k:"#00ff9d",html:()=>card("Profile","Second-year student, Licence in Business Computing (E-Business), ESSECT, University of Tunis. First year validated.")+card("Education","ESSECT, 2025 to present<br>Baccalaureate in Computer Science, 2024-2025")+card("Timeline","2024-2025 · Baccalaureate in Computer Science<br>2025 to present · Business Computing, ESSECT")+card("Involvement","Head of Media Commission, Club Caritatif LEO Borj Cedria")+card("Languages",bar("Arabic","Native",100)+bar("French","Fluent",80)+bar("English","Intermediate",55)+bar("German","Basic",25))},
 rack:{code:"NODE-01",title:"Compute Rack",sub:"Systems and security lab",k:"#00f0ff",html:()=>card("Systems","Linux, operating systems, computer architecture, networking (OSI/TCP-IP, subnetting)")+card("Smart Monitoring System","Arduino UNO, C++, HC-SR04, water sensor, LCD 1602, HC-05 Bluetooth, LED and buzzer alerts")+card("CTF · Securinets","Binary exploitation practice with pwntools")+card("C projects","Cinema, patient and workshop task managers using linked lists, stacks and queues")+card("Visual simulation",`<button id="stress">Toggle stress state</button>`)},
@@ -78,6 +78,7 @@ p0:proj("PRJ-01","AI Chatbot","Gemini API · Python","#06b6d4","Conversational c
 p1:proj("PRJ-02","Eventify","PHP · MySQL · in development","#8b5cf6","Authentication, event create/edit/delete, admin dashboard.","Browser → PHP → MySQL","eventify"),
 p2:proj("PRJ-03","Sign Rush","OpenCV · in progress","#10b981","Real-time hand-sign recognition game with custom training images.","Webcam → OpenCV / cvzone → Sign → Game",""),
 p3:proj("PRJ-04","Smart Monitoring","Arduino · Robotics","#f59e0b","Distance and water sensing, live LCD readings, alerts, Bluetooth.","Sensors → Arduino UNO → LCD / LED / buzzer\n                    ↔ HC-05",""),
+p4:proj("PRJ-05","Crypto Sentinel","AI Crypto Market Intelligence · Next.js","#f97316","AI-powered crypto market intelligence dashboard with live Binance prices, charts, 24h statistics, watchlists, crypto news, alerts, portfolio/risk analysis and multi-agent market insights. Informational analysis only; not financial advice.","Next.js Dashboard → API routes (/api/chat, /api/analyze, /api/news) → AI coordinator → Market / Risk / News / Scenario agents → Binance data + RAG context → Dashboard","crypto-sentinel","https://crypto-sentinel-4xsc.vercel.app/"),
 skills:{code:"NODE-03",title:"Skill Graph",sub:"Four clusters",k:"#8b5cf6",html:()=>card("Programming","Python, Java, C, C#, JavaScript, PHP, SQL")+card("Web","HTML, CSS, JavaScript, PHP, MERN (learning)")+card("Data and AI","MySQL, OpenCV, Gemini API")+card("Tools","Git, GitHub, PyQt5, cvzone, pwntools, Linux, Arduino")},
 comms:{code:"NODE-04",title:"Uplink Beacon",sub:"Contact",k:"#ff2a85",html:()=>card("Direct",`<span class="mono">${MAIL}</span><br><a href="${GH}">GitHub</a> · <a href="https://linkedin.com/in/mohamed-cherif-ben-amara">LinkedIn</a>`)+card("Compose",`<form id="f"><input id="nm" placeholder="Your name" aria-label="Your name" required><input id="em" type="email" placeholder="Your email" aria-label="Your email" required><textarea id="msg" rows="4" placeholder="Your message" aria-label="Your message" required></textarea><button id="send">Send message</button><p id="st" role="status">Your message is sent through FormSubmit, a third-party email service.</p></form>`)}};
 let stress=false,beam=0,target=null,G;
@@ -87,7 +88,7 @@ if(id==="rack")$("stress").onclick=()=>{stress=!stress;say("stress "+(stress?"on
 if(id==="comms")$("f").onsubmit=async e=>{e.preventDefault();const st=$("st"),btn=$("send"),d={name:$("nm").value,email:$("em").value,message:$("msg").value,_subject:"Portfolio message"};btn.disabled=true;st.textContent=fr?"Envoi…":"Sending…";
 try{const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)}),j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;
 beam=4;e.target.reset();st.textContent=fr?"Message envoyé.":"Message sent."}catch(_){st.textContent=(fr?"Non envoyé. Écrivez directement à ":"Not sent. Please email ")+MAIL}btn.disabled=false}}
-const V={Overview:[0,0,0,28,.55,0,null],"Core / CLI":[0,2.5,0,11,.3,0,"core"],"Lab Node":[-9,3,-6,13,.3,.55,"rack"],"Projects (4)":[0,2,8,16,.4,0,"p0"],"Skill Graph":[9,3.5,-6,13,.25,-.55,"skills"],Comms:[0,4,-12,15,.3,0,"comms"]};
+const V={Overview:[0,0,0,28,.55,0,null],"Core / CLI":[0,2.5,0,11,.3,0,"core"],"Lab Node":[-9,3,-6,13,.3,.55,"rack"],"Projects (5)":[0,2,8,16,.4,0,"p0"],"Skill Graph":[9,3.5,-6,13,.25,-.55,"skills"],Comms:[0,4,-12,15,.3,0,"comms"]};
 let goal={t:[0,0,0],d:28,el:.55,az:0};
 function view(k){const[x,y,z,d,el,az,id]=V[k];goal={t:[x,y,z],d,el,az};[...$("views").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));if(id)open_(id);else $("side").hidden=true}
 Object.keys(V).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>view(k);$("views").append(b)});
@@ -98,7 +99,7 @@ $("matrix").onclick=e=>{matrix=!matrix;e.target.setAttribute("aria-pressed",matr
 $("reset").onclick=()=>{stress=false;if(matrix)$("matrix").click();view("Overview")};
 $("close").onclick=()=>$("side").hidden=true;
 addEventListener("keydown",e=>{if(e.key==="Escape")$("side").hidden=true});
-const CMD={help:()=>say("about, lab, projects, skills, contact, matrix, stress, reset, clear"),about:()=>view("Core / CLI"),lab:()=>view("Lab Node"),projects:()=>view("Projects (4)"),skills:()=>view("Skill Graph"),contact:()=>view("Comms"),matrix:()=>$("matrix").click(),stress:()=>{stress=!stress;say("stress "+(stress?"on":"off"))},reset:()=>$("reset").click(),clear:()=>$("log").textContent="",
+const CMD={help:()=>say("about, lab, projects, skills, contact, matrix, stress, reset, clear"),about:()=>view("Core / CLI"),lab:()=>view("Lab Node"),projects:()=>view("Projects (5)"),skills:()=>view("Skill Graph"),contact:()=>view("Comms"),matrix:()=>$("matrix").click(),stress:()=>{stress=!stress;say("stress "+(stress?"on":"off"))},reset:()=>$("reset").click(),clear:()=>$("log").textContent="",
 whoami:()=>say("Mohamed Cherif Ben Amara — Business Computing student, ESSECT"),
 experience:()=>say("Education and club involvement are documented in Career Station."),
 certifications:()=>say("No verified certification entries are currently listed."),
@@ -156,14 +157,14 @@ const rack=station("rack",-9,-6);rack.rotation.y=.55;add(rack,box(2.8,6,1.6),met
 const leds=[];for(let i=0;i<10;i++){add(rack,box(2.5,.42,.1),new THREE.MeshStandardMaterial({color:0x26324a,metalness:.7,roughness:.5}),0,.55+i*.55,.82);
 for(let j=0;j<6;j++)leds.push(add(rack,box(.14,.09,.04),flat(0x00ff9d),-1+j*.22,.55+i*.55,.89))}
 // monoliths
-const mono=[0x06b6d4,0x8b5cf6,0x10b981,0xf59e0b].map((c,i)=>{const g=station("p"+i,[-7.5,-2.6,2.6,7.5][i],[7,9,9,7][i]);
+const mono=[0x06b6d4,0x8b5cf6,0x10b981,0xf59e0b,0xf97316].map((c,i)=>{const g=station("p"+i,[-7.5,-2.6,2.6,7.5,0][i],[7,9,9,7,13][i]);
 add(g,cyl(1.2,1.35,.2),metal(),0,.1);const r=add(g,new THREE.TorusGeometry(.95,.03,8,60),flat(c),0,.23);r.rotation.x=Math.PI/2;
 const f=new THREE.Group();g.add(f);const cr=new THREE.Group();f.add(cr);const m=glow(c),dk=metal();
 const B=(w,h,d,x,y,z=0,mt=m)=>add(cr,box(w,h,d),mt,x,y,z);
 if(i===0){B(1.5,1,.35,0,.1);const t=add(cr,new THREE.ConeGeometry(.24,.45,4),m,-.4,-.58);t.rotation.z=Math.PI;[-.4,0,.4].forEach(x=>add(cr,ball(.12),flat(0xffffff),x,.1,.2))}
 if(i===1){B(1.4,1.25,.25,0,-.05);B(1.4,.3,.32,0,.55,0,dk);[-.4,.4].forEach(x=>B(.14,.4,.14,x,.75));for(let a=-1;a<2;a++)for(let b=0;b<2;b++)B(.24,.22,.34,a*.4,.15-b*.4,0,flat(0xffffff))}
 if(i===2){B(.9,.7,.28,0,-.35);[.55,.75,.68,.48].forEach((h,j)=>{const x=-.345+j*.23;B(.19,h,.24,x,h/2);add(cr,ball(.11),m,x,h)});const t=B(.22,.65,.24,-.6,-.2);t.rotation.z=.8}
-if(i===3){B(1,1,.25,0,0);B(.5,.5,.32,0,0,0,dk);[-.3,0,.3].forEach(v=>{B(.1,.3,.1,v,.65);B(.1,.3,.1,v,-.65);B(.3,.1,.1,.65,v);B(.3,.1,.1,-.65,v)})}
+if(i===3){B(1,1,.25,0,0);B(.5,.5,.32,0,0,0,dk);[-.3,0,.3].forEach(v=>{B(.1,.3,.1,v,.65);B(.1,.3,.1,v,-.65);B(.3,.1,.1,.65,v);B(.3,.1,.1,-.65,v)})}\nif(i===4){add(cr,new THREE.CylinderGeometry(.72,.72,.18,48),glow(0xffb703),0,0,0);const coin=add(cr,new THREE.TorusGeometry(.9,.07,10,48),glow(0xffb703),0,0,.12);coin.rotation.x=.15;B(.18,1.45,.18,0,0,.28,glow(0xfff0b3));B(.85,.14,.18,0,0,.28,glow(0xfff0b3));[-.55,.55].forEach(x=>{add(cr,ball(.15),glow(0x00f0ff),x,.65,.35);add(cr,ball(.15),glow(0x00f0ff),x,-.65,.35)})}
 return{f,cr}});
 // skills
 const sk=station("skills",9,-6),con=new THREE.Group();con.position.y=3.6;sk.add(con);add(con,ball(.7),glow(0x8b5cf6));
@@ -261,13 +262,13 @@ R.render(S,C);requestAnimationFrame(f)})();
   {name:"AI Chatbot",stack:"Python · Gemini API",repo:"IA-AGENT",desc:"Conversational chatbot: prompt design and integration into a web interface.",flow:["Visitor","Web UI","Python backend","Gemini API"],role:["Software Developer","Data Analyst"]},
   {name:"Eventify",stack:"PHP · MySQL",repo:"eventify",desc:"Event management platform with authentication, event create/edit/delete and admin dashboard. In development.",flow:["Browser","PHP application","Authentication","MySQL"],role:["Software Developer","Database Administrator","IT Project Manager"]},
   {name:"Sign Rush",stack:"Python · OpenCV · cvzone",repo:"",desc:"Real-time hand-sign recognition game using custom training images. In progress.",flow:["Webcam","OpenCV / cvzone","Gesture classification","Game"],role:["Software Developer","Data Analyst"]},
-  {name:"Smart Monitoring",stack:"Arduino · C++ · Sensors",repo:"",desc:"Distance and water sensing, live LCD readings, alerts and Bluetooth communication.",flow:["Sensors","Arduino UNO","LCD / LED / buzzer","HC-05 Bluetooth"],role:["Software Developer","Cybersecurity Enthusiast"]}
+  {name:"Smart Monitoring",stack:"Arduino · C++ · Sensors",repo:"",desc:"Distance and water sensing, live LCD readings, alerts and Bluetooth communication.",flow:["Sensors","Arduino UNO","LCD / LED / buzzer","HC-05 Bluetooth"],role:["Software Developer","Cybersecurity Enthusiast"]},\n  {name:"Crypto Sentinel",stack:"Next.js · AI multi-agent · Binance API · RAG",repo:"crypto-sentinel",demo:"https://crypto-sentinel-4xsc.vercel.app/",desc:"AI-powered crypto market intelligence platform with live prices and charts, watchlists, 24-hour statistics, crypto news, alerts, portfolio and risk analysis, and coordinated market, risk, news and scenario agents.",flow:["Next.js dashboard","API routes: chat / analyze / news","AI coordinator + specialist agents","RAG context + Binance market data"],role:["Software Developer","Data Analyst","Cybersecurity Enthusiast"]}
  ];
  const roleMap={
   "Software Developer":["Python","Java","C","C#","JavaScript","PHP","HTML","CSS","SQL","Git"],
-  "Data Analyst":["Python","SQL","MySQL","OpenCV","Data processing"],
+  "Data Analyst":["Python","SQL","MySQL","OpenCV","Data processing","Market data","AI analysis"],
   "Database Administrator":["SQL","MySQL","Database design","PHP"],
-  "Cybersecurity Enthusiast":["Linux","Networking","pwntools","CTF","Operating systems"],
+  "Cybersecurity Enthusiast":["Linux","Networking","pwntools","CTF","Operating systems","API security"],
   "IT Project Manager":["Project coordination","Eventify","Requirements","Communication"]
  };
  const skills=["Python","Java","C","C#","JavaScript","PHP","SQL","HTML","CSS","MySQL","Git","GitHub","Linux","OpenCV","Gemini API","PyQt5","cvzone","pwntools","Arduino","Networking"];
@@ -335,7 +336,7 @@ R.render(S,C);requestAnimationFrame(f)})();
  content.addEventListener("click",e=>{
   const jump=e.target.closest("[data-jump]");if(jump){show(jump.dataset.jump);return}
   const role=e.target.closest("[data-role]");if(role){const r=role.dataset.role,ss=roleMap[r],ps=projects.filter(p=>p.role.includes(r));content.querySelectorAll(".uh-role").forEach(x=>x.classList.toggle("active",x.textContent.includes(r)));$("roleResult").innerHTML=`<h2>${safe(r)} — relevant evidence</h2><p><b>Relevant skills:</b> ${ss.map(s=>`<span class="uh-tag">${safe(s)}</span>`).join(" ")}</p><p><b>Related projects:</b> ${ps.length?ps.map(p=>safe(p.name)).join(" · "):"No directly mapped project yet."}</p><p class="uh-muted">This is a content relevance view, not an automated hiring score.</p>`;return}
-  const proj=e.target.closest("[data-project]");if(proj){const p=projects[Number(proj.dataset.project)];$("projectDetail").innerHTML=`<h2>${safe(p.name)}</h2><p>${safe(p.desc)}</p><p><span class="uh-tag">${safe(p.stack)}</span></p><h2>Architecture explorer</h2><div class="uh-flow">${p.flow.map((x,i)=>`${i?'<span class="uh-arrow">→</span>':""}<span class="uh-node">${safe(x)}</span>`).join("")}</div><p>${p.repo?`<a href="https://github.com/Mrcherif-01/${p.repo}" target="_blank" rel="noopener">Open source repository ↗</a>`:"Repository/demo link has not been supplied yet."}</p><h2>Demo / implementation notes</h2><p class="uh-muted">Add a verified live demo, screenshots or walkthrough video when available. The current portfolio does not claim a deployed demo where none is linked.</p>`;return}
+  const proj=e.target.closest("[data-project]");if(proj){const p=projects[Number(proj.dataset.project)];$("projectDetail").innerHTML=`<h2>${safe(p.name)}</h2><p>${safe(p.desc)}</p><p><span class="uh-tag">${safe(p.stack)}</span></p><h2>Architecture explorer</h2><div class="uh-flow">${p.flow.map((x,i)=>`${i?'<span class="uh-arrow">→</span>':""}<span class="uh-node">${safe(x)}</span>`).join("")}</div><p>${p.repo?`<a href="https://github.com/Mrcherif-01/${p.repo}" target="_blank" rel="noopener">Open source repository ↗</a>`:"Repository link has not been supplied yet."} ${p.demo?`<br><a href="${safe(p.demo)}" target="_blank" rel="noopener">Open live demo ↗</a>`:""}</p><h2>Demo / implementation notes</h2><p class="uh-muted">Add a verified live demo, screenshots or walkthrough video when available. The current portfolio does not claim a deployed demo where none is linked.</p>`;return}
   const skill=e.target.closest("[data-skill]");if(skill){const s=skill.dataset.skill;const related=projects.filter(p=>(p.stack+" "+p.desc+" "+p.flow.join(" ")).toLowerCase().includes(s.toLowerCase()));$("skillDetail").innerHTML=`<h2>${safe(s)}</h2><p>Related documented projects: ${related.length?related.map(p=>safe(p.name)).join(" · "):"No direct project mapping recorded yet."}</p><p class="uh-muted">Skill map is evidence-oriented; it does not assign unsupported proficiency scores.</p>`;return}
  });
  const AI_ENDPOINT = "https://YOUR-CLOUDFLARE-WORKER.workers.dev"; // Replace after deploying worker.js
@@ -368,7 +369,7 @@ R.render(S,C);requestAnimationFrame(f)})();
  });
  function answer(q){
   const x=q.toLowerCase();
-  if(/eventify/.test(x))return "Eventify is a PHP and MySQL event-management project. The documented scope includes authentication, event creation, editing and deletion, plus an admin dashboard. Its architecture is Browser → PHP → MySQL. It is in development.";
+  if(/crypto|sentinel|market intelligence|binance/.test(x))return "Crypto Sentinel is an AI-powered crypto market intelligence platform built with Next.js. It combines live Binance market data, charts, watchlists, 24-hour statistics, crypto news, alerts and portfolio/risk analysis with a coordinator and specialist market, risk, news and scenario agents. Its API routes include /api/chat, /api/analyze and /api/news; the architecture uses RAG context and a Groq/OpenAI-compatible model SDK. Live demo: https://crypto-sentinel-4xsc.vercel.app/.\n\nThis is informational market analysis, not personalized financial advice.";\n  if(/eventify/.test(x))return "Eventify is a PHP and MySQL event-management project. The documented scope includes authentication, event creation, editing and deletion, plus an admin dashboard. Its architecture is Browser → PHP → MySQL. It is in development.";
   if(/chatbot|gemini|ai/.test(x))return "The AI Chatbot project uses Python and the Gemini API. It focuses on prompt design and integrating a conversational chatbot into a web interface.";
   if(/sign|rush|opencv|gesture/.test(x))return "Sign Rush is a real-time hand-sign recognition game built with Python, OpenCV and cvzone, using custom training images. It is in progress.";
   if(/arduino|monitor|sensor/.test(x))return "The Smart Monitoring project uses Arduino UNO and C++, with distance and water sensors, LCD readings, LED/buzzer alerts and HC-05 Bluetooth.";
@@ -383,7 +384,7 @@ R.render(S,C);requestAnimationFrame(f)})();
   const out=$("termOutput"),c=cmd.trim().toLowerCase();let msg="";
   const map={help:"Commands: help, whoami, projects, skills, experience, certifications, github, recruiter, architecture eventify, matrix, easteregg, konami, clear",
    whoami:"Mohamed Cherif Ben Amara — Business Computing student, ESSECT.",
-   projects:"AI Chatbot · Eventify · Sign Rush · Smart Monitoring.",
+   projects:"AI Chatbot · Eventify · Sign Rush · Smart Monitoring · Crypto Sentinel.",
    skills:skills.join(" · "),
    experience:"Education and club involvement are documented in Career Station. No professional employment history is claimed here.",
    certifications:"No verified certification entries are currently listed. Add issuer and credential links when available.",
