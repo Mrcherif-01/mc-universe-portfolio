@@ -55,9 +55,9 @@ input,textarea{box-sizing:border-box;width:100%;background:#0f172a;border:1px so
 <div class="gl" id="views"></div>
 <div class="gl"><button id="orbit" aria-pressed="true">Orbit</button><button id="matrix" aria-pressed="false">Matrix</button><button id="reset">Reset</button><button id="lang">FR</button></div>
 </header>
-<div id="cta" class="gl"><span>Looking for an IT initiation internship</span><button id="hire">Contact me</button><a href="https://github.com/Mrcherif-01/My-CV/blob/main/Cherif_Ben_Amara_CV.pdf" target="_blank" rel="noopener">Download CV</a><button id="tour">Start tour</button><button id="plain">Simple view</button><button id="universeOpen">Explore universe</button></div>
+<div id="cta" class="gl"><span>Looking for an IT initiation internship</span><button id="hire">Contact me</button><a href="https://github.com/Mrcherif-01/My-CV/blob/main/Cherif_Ben_Amara_CV.pdf" target="_blank" rel="noopener">Download CV</a><button id="tour">Start tour</button><button id="plain">Simple view</button><button id="universeOpen">Explore universe</button><button id="cryptoProject">Crypto Sentinel ↗</button></div>
 <div id="simple" hidden><button id="back">← Back to 3D</button><h2>Mohamed Cherif Ben Amara</h2><p>Second-year Business Computing (E-Business) student at ESSECT, University of Tunis. Looking for an IT initiation internship.</p>
-<h3>Projects</h3><p><b>AI Chatbot</b> (Python, Gemini API): <a href="https://github.com/Mrcherif-01/IA-AGENT">code</a><br><b>Eventify</b> (PHP, MySQL, in development): <a href="https://github.com/Mrcherif-01/eventify">code</a><br><b>Sign Rush</b> (Python, OpenCV, cvzone, in progress)<br><b>Smart Monitoring System</b> (Arduino UNO, C++)<br><b>Academic C projects</b> (linked lists, stacks, queues)</p>
+<h3>Projects</h3><p><b>AI Chatbot</b> (Python, Gemini API): <a href="https://github.com/Mrcherif-01/IA-AGENT">code</a><br><b>Eventify</b> (PHP, MySQL, in development): <a href="https://github.com/Mrcherif-01/eventify">code</a><br><b>Sign Rush</b> (Python, OpenCV, cvzone, in progress)<br><b>Smart Monitoring System</b> (Arduino UNO, C++)<br><b>Crypto Sentinel</b> (Next.js, AI multi-agent, Binance API, RAG): <a href="https://crypto-sentinel-4xsc.vercel.app/" target="_blank" rel="noopener">live demo</a> · <a href="https://github.com/Mrcherif-01/crypto-sentinel" target="_blank" rel="noopener">source</a><br><b>Academic C projects</b> (linked lists, stacks, queues)</p>
 <h3>Skills</h3><p>Python, Java, C, C#, JavaScript, PHP, SQL, HTML, CSS, MySQL, Git, Linux, OpenCV, Gemini API</p>
 <h3>Education and involvement</h3><p>ESSECT, 2025 to present<br>Baccalaureate in Computer Science, 2024-2025<br>Head of Media Commission, Club Caritatif LEO Borj Cedria<br>CTF participant, Securinets</p>
 <h3>Languages</h3><p>Arabic (native), French (fluent), English (intermediate), German (basic)</p>
@@ -294,7 +294,7 @@ R.render(S,C);requestAnimationFrame(f)})();
    <div class="uh-card" style="margin-top:12px"><h2>Recruiter essentials</h2><p><b>Education:</b> Licence in Business Computing (E-Business), ESSECT, University of Tunis.</p><p><b>CV:</b> <a href="https://github.com/Mrcherif-01/My-CV/blob/main/Cherif_Ben_Amara_CV.pdf" target="_blank" rel="noopener">Download CV</a></p><p><b>Contact:</b> <a href="mailto:cherif.benamara@outlook.com">cherif.benamara@outlook.com</a></p><p><a href="https://linkedin.com/in/mohamed-cherif-ben-amara" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mrcherif-01" target="_blank" rel="noopener">GitHub</a></p></div>`;
   if(tab==="projects") content.innerHTML=`
    <h2>Project satellites</h2><p>Select a project to inspect its architecture, repository and a small interactive demonstration.</p>
-   <div class="uh-grid">${projects.map((p,i)=>card(p.name,`<p>${safe(p.desc)}</p><span class="uh-tag">${safe(p.stack)}</span><p><button class="uh-btn" data-project="${i}">Inspect project</button></p>`)).join("")}</div>
+   <div class="uh-grid">${[...projects].sort((a,b)=>Number(b.name==="Crypto Sentinel")-Number(a.name==="Crypto Sentinel")).map(p=>card(p.name,`<p>${safe(p.desc)}</p><span class="uh-tag">${p.name==="Crypto Sentinel"?"FEATURED PROJECT · ":""}${safe(p.stack)}</span><p><button class="uh-btn" data-project="${projects.indexOf(p)}">Inspect project</button></p>`)).join("")}</div>
    <div id="projectDetail" class="uh-card" style="margin-top:12px"><h2>Project inspector</h2><p>Select a satellite above.</p></div>`;
   if(tab==="skills") content.innerHTML=`
    <h2>Skill constellation</h2><p>Choose a technology to highlight related projects and its knowledge cluster. Proficiency is not numerically rated because no verified assessment data is provided.</p>
@@ -407,7 +407,7 @@ R.render(S,C);requestAnimationFrame(f)})();
   if(e.target.id==="resetAnalytics"){try{localStorage.removeItem("mc_portfolio_visits");localStorage.removeItem("mc_portfolio_sections")}catch(err){}show("analytics")}
  });
  document.querySelectorAll("#universeHub [data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
- window.openMCUniverse=(tab)=>show(tab||"hub");
+ window.openMCUniverse=(tab)=>show(tab||"hub");\n $("cryptoProject")?.addEventListener("click",()=>{show("projects");const inspect=content.querySelector('[data-project="4"]');if(inspect)inspect.click();});
  $("universeOpen")?.addEventListener("click",()=>show("hub"));
  $("uhClose")?.addEventListener("click",()=>hub.classList.remove("open"));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hub.classList.remove("open")});
