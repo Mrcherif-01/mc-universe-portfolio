@@ -407,7 +407,8 @@ R.render(S,C);requestAnimationFrame(f)})();
   if(e.target.id==="resetAnalytics"){try{localStorage.removeItem("mc_portfolio_visits");localStorage.removeItem("mc_portfolio_sections")}catch(err){}show("analytics")}
  });
  document.querySelectorAll("#universeHub [data-tab]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
- window.openMCUniverse=(tab)=>show(tab||"hub");\n $("cryptoProject")?.addEventListener("click",()=>{show("projects");const inspect=content.querySelector('[data-project="4"]');if(inspect)inspect.click();});
+ window.openMCUniverse=(tab)=>show(tab||"hub");
+ $("cryptoProject")?.addEventListener("click",()=>{show("projects");const inspect=content.querySelector('[data-project="4"]');if(inspect)inspect.click();});
  $("universeOpen")?.addEventListener("click",()=>show("hub"));
  $("uhClose")?.addEventListener("click",()=>hub.classList.remove("open"));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hub.classList.remove("open")});
