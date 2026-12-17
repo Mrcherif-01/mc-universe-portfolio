@@ -1,3 +1,4 @@
+https://mrcherif-01.github.io/mc-universe-portfolio/
 # MC Universe — Interactive 3D Portfolio
 
 A single-page interactive 3D portfolio for Mohamed Cherif Ben Amara, with an AI portfolio assistant frontend and a Cloudflare Worker backend.
